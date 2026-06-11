@@ -3,6 +3,7 @@ import Foundation
 struct LinkInspectionResult {
     let normalizedURL: URL
     let suggestedFilename: String
+    let engine: DownloadEngine
 }
 
 enum LinkInspectorError: LocalizedError, Equatable {
@@ -49,6 +50,10 @@ struct LinkInspector {
             throw LinkInspectorError.unsupportedScheme
         }
 
+        if let host = url.host?.lowercased(), isMediaPlatformHost(host) {
+            return LinkInspectionResult(normalizedURL: url, suggestedFilename: "video.mp4", engine: .ytdlp)
+        }
+
         let ext = url.pathExtension.lowercased()
         guard ext.isEmpty || supportedExtensions.contains(ext) else {
             throw LinkInspectorError.unsupportedResource
@@ -56,7 +61,13 @@ struct LinkInspector {
 
         let fallbackExtension = ext.isEmpty ? "bin" : ext
         let filename = url.lastPathComponent.isEmpty ? "download.\(fallbackExtension)" : url.lastPathComponent
-        return LinkInspectionResult(normalizedURL: url, suggestedFilename: filename)
+        return LinkInspectionResult(normalizedURL: url, suggestedFilename: filename, engine: .urlSession)
+    }
+
+    private func isMediaPlatformHost(_ host: String) -> Bool {
+        let youtubeHosts: Set<String> = ["youtube.com", "www.youtube.com", "youtu.be", "m.youtube.com", "music.youtube.com"]
+        let instagramHosts: Set<String> = ["instagram.com", "www.instagram.com"]
+        return youtubeHosts.contains(host) || instagramHosts.contains(host)
     }
 
     func looksLikeSupportedMedia(contentType: String?) -> Bool {

@@ -7,7 +7,10 @@ final class HistoryStore {
     private let decoder = JSONDecoder()
 
     init() {
-        let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        guard let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
+            fileURL = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".DownieLite/history.json")
+            return
+        }
         let directory = appSupport.appendingPathComponent("DownieLite", isDirectory: true)
         try? fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
         fileURL = directory.appendingPathComponent("history.json")

@@ -34,6 +34,7 @@ final class DownloadManager: NSObject, ObservableObject {
     private var session: URLSession!
     private var taskToItemID: [Int: UUID] = [:]
     private var itemToTask: [UUID: URLSessionDownloadTask] = [:]
+    private var itemToYTDLP: [UUID: YTDLPService] = [:]
     private var clipboardTimer: Timer?
     private var lastKnownPasteboardChangeCount: Int
     private var lastProcessedClipboardURL: String?
@@ -93,12 +94,12 @@ final class DownloadManager: NSObject, ObservableObject {
     func enqueue(urlString: String) {
         do {
             let result = try inspector.inspect(rawInput: urlString)
-            var item = DownloadItem(
+            let item = DownloadItem(
                 sourceURL: result.normalizedURL.absoluteString,
                 suggestedFilename: result.suggestedFilename,
-                status: .queued
+                status: .queued,
+                engine: result.engine
             )
-            item.status = .queued
             items.insert(item, at: 0)
             lastProcessedClipboardURL = result.normalizedURL.absoluteString
             persist()
@@ -122,6 +123,7 @@ final class DownloadManager: NSObject, ObservableObject {
 
     func cancel(_ item: DownloadItem) {
         itemToTask[item.id]?.cancel()
+        itemToYTDLP[item.id]?.process?.terminate()
         complete(itemID: item.id, status: .cancelled, errorMessage: nil, localPath: nil)
     }
 
@@ -174,10 +176,50 @@ final class DownloadManager: NSObject, ObservableObject {
             return
         }
 
-        items[index].status = .validating
+        if items[index].engine == .ytdlp {
+            beginYTDLPDownload(for: itemID, remoteURL: remoteURL)
+        } else {
+            items[index].status = .validating
+            persist()
+            Task {
+                await validateAndStartDownload(for: itemID, remoteURL: remoteURL)
+            }
+        }
+    }
+
+    private func beginYTDLPDownload(for itemID: UUID, remoteURL: URL) {
+        guard let index = items.firstIndex(where: { $0.id == itemID }) else { return }
+        items[index].status = .downloading
         persist()
+
+        let service = YTDLPService()
+        itemToYTDLP[itemID] = service
+        let outputDir = downloadDirectoryPath
+
         Task {
-            await validateAndStartDownload(for: itemID, remoteURL: remoteURL)
+            do {
+                let localPath = try await service.download(
+                    url: remoteURL,
+                    outputDirectory: outputDir,
+                    onProgress: { [weak self] progress in
+                        Task { @MainActor [weak self] in
+                            self?.updateItem(itemID) { item in
+                                item.bytesWritten = progress.bytesWritten
+                                item.totalBytes = progress.totalBytes
+                                item.progress = progress.percent
+                            }
+                        }
+                    }
+                )
+                let filename = URL(fileURLWithPath: localPath).lastPathComponent
+                updateItem(itemID) { item in item.suggestedFilename = filename }
+                complete(itemID: itemID, status: .completed, errorMessage: nil, localPath: localPath)
+            } catch {
+                let nsError = error as NSError
+                if nsError.code == NSURLErrorCancelled { return }
+                complete(itemID: itemID, status: .failed, errorMessage: error.localizedDescription, localPath: nil)
+            }
+            itemToYTDLP[itemID] = nil
         }
     }
 
@@ -343,6 +385,7 @@ final class DownloadManager: NSObject, ObservableObject {
             }
         }
         itemToTask[itemID] = nil
+        itemToYTDLP[itemID] = nil
         taskToItemID = taskToItemID.filter { $0.value != itemID }
         startQueuedDownloadsIfPossible()
     }

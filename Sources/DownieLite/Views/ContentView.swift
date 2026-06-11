@@ -63,7 +63,7 @@ private struct HomeView: View {
                         .font(.system(.title3, design: .rounded, weight: .bold))
 
                     HStack(spacing: 12) {
-                        TextField("https://ejemplo.com/video.mp4", text: $manager.draftURL)
+                        TextField("https://youtube.com/watch?v=... o URL directa", text: $manager.draftURL)
                             .textFieldStyle(.roundedBorder)
                             .font(.system(.body, design: .rounded))
                             .onSubmit {
