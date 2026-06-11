@@ -1,0 +1,84 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shell" x1="122" y1="86" x2="900" y2="956" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86AFE8"/>
+      <stop offset="0.18" stop-color="#38424E"/>
+      <stop offset="1" stop-color="#10151C"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="188" y1="172" x2="850" y2="846" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#485667"/>
+      <stop offset="1" stop-color="#171D26"/>
+    </linearGradient>
+    <linearGradient id="discOuter" x1="350" y1="330" x2="690" y2="714" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D1DCEB"/>
+      <stop offset="1" stop-color="#505B6B"/>
+    </linearGradient>
+    <radialGradient id="discInner" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 510) rotate(90) scale(190)">
+      <stop stop-color="#7CB7FF"/>
+      <stop offset="0.42" stop-color="#1B498C"/>
+      <stop offset="0.82" stop-color="#09101A"/>
+      <stop offset="1" stop-color="#020305"/>
+    </radialGradient>
+    <radialGradient id="discCore" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 510) rotate(90) scale(72)">
+      <stop stop-color="#A2D9FF"/>
+      <stop offset="0.46" stop-color="#48A8FF"/>
+      <stop offset="1" stop-color="#0A1830"/>
+    </radialGradient>
+    <linearGradient id="arrow" x1="512" y1="300" x2="512" y2="675" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6FBFF"/>
+      <stop offset="1" stop-color="#77D8FF"/>
+    </linearGradient>
+    <linearGradient id="tray" x1="328" y1="666" x2="696" y2="744" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#79F1FF"/>
+      <stop offset="1" stop-color="#2B7BCA"/>
+    </linearGradient>
+    <filter id="cyanGlow" x="150" y="166" width="724" height="694" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <filter id="arrowGlow" x="318" y="246" width="388" height="514" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect x="54" y="54" width="916" height="916" rx="186" fill="url(#shell)"/>
+  <rect x="58" y="58" width="908" height="908" rx="182" stroke="#C9D4E3" stroke-opacity="0.42" stroke-width="6"/>
+  <rect x="170" y="166" width="684" height="684" rx="106" fill="url(#plate)"/>
+  <rect x="170" y="166" width="684" height="684" rx="106" stroke="#8795A7" stroke-opacity="0.36" stroke-width="8"/>
+
+  <g filter="url(#cyanGlow)" opacity="0.88">
+    <path d="M238 356C238 300.772 282.772 256 338 256H420" stroke="#77F2FF" stroke-width="22" stroke-linecap="round"/>
+    <path d="M604 256H686C741.228 256 786 300.772 786 356V364" stroke="#77F2FF" stroke-width="22" stroke-linecap="round"/>
+    <path d="M786 660V668C786 723.228 741.228 768 686 768H604" stroke="#77F2FF" stroke-width="22" stroke-linecap="round"/>
+    <path d="M420 768H338C282.772 768 238 723.228 238 668V586" stroke="#77F2FF" stroke-width="22" stroke-linecap="round"/>
+  </g>
+
+  <path d="M238 356C238 300.772 282.772 256 338 256H420" stroke="#72E8FF" stroke-width="18" stroke-linecap="round"/>
+  <path d="M604 256H686C741.228 256 786 300.772 786 356V364" stroke="#72E8FF" stroke-width="18" stroke-linecap="round"/>
+  <path d="M786 660V668C786 723.228 741.228 768 686 768H604" stroke="#72E8FF" stroke-width="18" stroke-linecap="round"/>
+  <path d="M420 768H338C282.772 768 238 723.228 238 668V586" stroke="#72E8FF" stroke-width="18" stroke-linecap="round"/>
+
+  <line x1="512" y1="228" x2="512" y2="282" stroke="#8A96A7" stroke-width="7" stroke-linecap="round"/>
+  <line x1="512" y1="742" x2="512" y2="796" stroke="#8A96A7" stroke-width="7" stroke-linecap="round"/>
+  <line x1="232" y1="512" x2="286" y2="512" stroke="#8A96A7" stroke-width="7" stroke-linecap="round"/>
+  <line x1="738" y1="512" x2="792" y2="512" stroke="#8A96A7" stroke-width="7" stroke-linecap="round"/>
+
+  <circle cx="512" cy="512" r="170" fill="url(#discOuter)"/>
+  <circle cx="512" cy="512" r="156" fill="#081018"/>
+  <circle cx="512" cy="512" r="136" fill="url(#discInner)"/>
+  <circle cx="512" cy="512" r="108" fill="#09111B" stroke="#6A86B9" stroke-opacity="0.74" stroke-width="6"/>
+  <circle cx="512" cy="512" r="78" fill="url(#discCore)"/>
+  <circle cx="512" cy="512" r="44" fill="#07162B"/>
+  <circle cx="522" cy="500" r="18" fill="#B2E5FF"/>
+  <circle cx="530" cy="492" r="6" fill="white" fill-opacity="0.96"/>
+
+  <g filter="url(#arrowGlow)" opacity="0.7">
+    <path d="M512 332V570" stroke="#A5EEFF" stroke-width="32" stroke-linecap="round"/>
+    <path d="M414 498L512 596L610 498" stroke="#A5EEFF" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M372 688H652" stroke="#A5EEFF" stroke-width="32" stroke-linecap="round"/>
+  </g>
+
+  <path d="M512 338V560" stroke="url(#arrow)" stroke-width="28" stroke-linecap="round"/>
+  <path d="M424 492L512 580L600 492" stroke="url(#arrow)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M382 688H642" stroke="url(#tray)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M430 396C466 362 516 348 570 356" stroke="white" stroke-opacity="0.22" stroke-width="12" stroke-linecap="round"/>
+</svg>
